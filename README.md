@@ -18,15 +18,15 @@ Epic keeps only **7 days** of history, so the tracker snapshots it. Metrics are 
 
 fortnite.gg is not used: it blocks non-browser requests with a Cloudflare challenge.
 
-## How a run works (every 15 minutes)
+## How a run works (scheduled every 15 minutes; GitHub usually starts only a few a day)
 
-1. **New releases:** scan the newest-first island list until a page has nothing new. A map's `first_seen` is the run that first saw it (accurate to about 15 minutes). The first run records every existing island in `data/seed_codes.txt` so they are never mistaken for new.
+1. **New releases:** scan the newest-first island list until a page has nothing new. A map's `first_seen` is the run that first saw it (accurate to the gap between runs: minutes if runs are frequent, hours when GitHub skips scheduled runs). The first run records every existing island in `data/seed_codes.txt` so they are never mistaken for new.
 2. **Genre rankings:** store the top 50 per genre per hour and backfill any missing hours within Epic's 7-day window.
-3. **Launch tracking:** each new map's 10-minute series is checked at 2h, 6h, 24h and 72h. An **early row** (first 24h) is committed at 24h and a **final row** (first 144h) after 150h, before Epic's 7-day window expires. Final rows add unique players, retention, best genre rank and, for maps that reached 50+ players, an hourly curve.
+3. **Launch tracking:** each new map's 10-minute series is checked at 2h, 6h, 24h and 72h. An **early row** (first 24h) is committed at 24h and a **final row** (first 144h) after 145h, before Epic's 7-day window expires. Final rows add unique players, retention, best genre rank and, for maps that reached 50+ players, an hourly curve.
 4. **Daily catalog crawl:** catches releases the scan missed (`source=catalog`, excluded from timing because their time is imprecise) and computes keyword supply and demand.
 5. **Established maps:** the top 200 per genre are refreshed every 12 hours: daily stats plus hourly players for jump detection.
 
-Each run is time-boxed (~5.5 minutes) and paced at ~3 requests per second. Unfinished work carries over to the next run.
+Each run is time-boxed (~45 minutes, `RUN_SECONDS`) and paced at ~3 requests per second, so one run can clear the whole backlog when GitHub skips scheduled runs. Unfinished work carries over to the next run.
 
 ## Definitions
 
@@ -63,7 +63,7 @@ python analyze.py
 python -m http.server 8000 --directory dashboard
 ```
 
-Tests use a fake API and never touch the network. Avoid running the live collector often: GitHub Actions already runs it every 15 minutes.
+Tests use a fake API and never touch the network. Avoid running the live collector often: GitHub Actions already runs it on a schedule.
 
 ## GitHub Actions and Pages
 

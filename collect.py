@@ -24,7 +24,7 @@ KEYWORD_FIELDS = ["date", "kind", "term", "islands", "new_7d", "ranked", "unique
 RUN_FIELDS = ["started", "finished", "requests", "retries", "new_islands", "catalog", "rank_hours",
               "launch_checks", "finals", "established", "notes"]
 MINUTE_METRICS = ["peakCCU", "plays", "minutesPlayed", "favorites", "recommendations"]
-WINDOW = timedelta(days=7) - timedelta(minutes=10)  # Epic keeps 7 days; stay just inside it.
+WINDOW = timedelta(days=7) - timedelta(minutes=60)  # Epic keeps 7 days; stay inside it even when a long run crosses midnight UTC.
 TERM = re.compile(r"[^\W_]+")
 STOPWORDS = {"the", "and", "a", "an", "of", "to", "in", "on", "for", "with", "by", "is", "it", "my", "your",
              "de", "la", "el", "le", "les", "des", "du", "et", "y", "en", "do", "da", "e", "o", "vs", "v"}
