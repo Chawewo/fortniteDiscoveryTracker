@@ -1522,3 +1522,16 @@ at,code,kind,age_hours,ccu_before,ccu_after
 2026-12-21T14:00:00Z,4031-6455-3288,launch,20.77,10,75
 2026-12-21T02:10:00Z,5220-5212-4424,launch,8.94,5,80
 2026-12-21T00:30:00Z,9157-0568-9491,launch,63.99,0,59
+2026-12-21T06:50:00Z,4692-8621-0937,launch,10.21,15,136
+2026-12-22T00:10:00Z,7891-2426-2627,launch,27.55,9,69
+2026-12-21T03:40:00Z,4030-0927-2071,launch,3.81,3,59
+2026-12-21T03:40:00Z,1346-7722-3799,launch,3.81,5,55
+2026-12-21T06:30:00Z,8281-4589-6525,launch,6.65,7,56
+2026-12-21T20:20:00Z,0953-1986-1292,launch,20.48,36,150
+2026-12-21T06:00:00Z,0562-3023-5700,launch,6.15,15,72
+2026-12-19T22:00:00Z,tournament_epicgames_s44_santapetercup_mobile_nae,launch,26.12,0,4412
+2026-12-20T01:00:00Z,tournament_epicgames_s44_santapetercup_mobile_naw,launch,29.12,0,2754
+2026-12-19T23:00:00Z,tournament_epicgames_s44_santapetercup_zb_nae,launch,27.12,0,17416
+2026-12-20T02:00:00Z,tournament_epicgames_s44_santapetercup_zb_naw,launch,30.12,0,10468
+2026-12-20T02:00:00Z,tournament_epicgames_s44_santapetercup_naw,launch,30.12,0,13630
+2026-12-19T23:00:00Z,tournament_epicgames_s44_santapetercup_nae,launch,27.12,0,29351
